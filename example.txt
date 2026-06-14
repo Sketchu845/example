@@ -1,0 +1,909 @@
+№1 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: Интернет-сайттардың жұмыс қағидасы. HTML, CSS, JavaScript рөлі.
+Браузер DNS→IP, HTTP сұраныс→сервер HTML/CSS/JS файлдарын қайтарады→браузер рендерлейді.
+HTML — мазмұн (теглер). CSS — безендіру (түс, өлшем, орналасу). JavaScript — интерактивтілік (DOM, оқиғалар, Fetch).
+Сұрақ №2: PHP тілінің мақсаты, ерекшеліктері және деректерді шығару тәсілдері.
+PHP — серверлік тіл. Сервер кодты орындап HTML шығарады. MySQL-мен жақсы жұмыс істейді.
+Шығару тәсілдері:
+echo 'Сәлем';
+print 'Hi';
+var_dump($x);
+print_r($arr);
+printf('%s — %d жаста', $name, $age);
+Тапсырма: Онлайн-кинотеатр: баннер, жанрлар мәзірі, фильмдер блогы.
+<!DOCTYPE html><html><head><style>
+.banner{background:#1a1a2e;color:#e94560;text-align:center;padding:60px;font-size:2rem}
+nav ul{list-style:none;display:flex;gap:20px;background:#0f3460;padding:15px 30px}
+nav a{color:#fff;text-decoration:none;padding:8px 16px}
+nav a:hover{background:#e94560;border-radius:4px}
+.movies{display:flex;gap:20px;padding:30px;background:#1a1a2e;flex-wrap:wrap}
+.card{background:#16213e;color:#fff;border-radius:10px;padding:20px;width:180px;text-align:center}
+</style></head><body>
+<div class='banner'>CinemaKZ</div>
+<nav><ul><li><a href='#'>Боевик</a></li><li><a href='#'>Комедия</a></li><li><a href='#'>Драма</a></li></ul></nav>
+<div class='movies'><div class='card'><h3>Фильм 1</h3><p>⭐8.5</p></div>
+<div class='card'><h3>Фильм 2</h3><p>⭐7.9</p></div></div></body></html>
+ 
+№2 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JS-тегі кластар мен объектілер. Конструктор және әдістер.
+Класс — объектілер жасауға арналған үлгі. new кілтсөзі constructor-ды шақырып, жаңа объект жасайды. this — ағымдағы объект.
+class Animal {
+  constructor(name) { this.name = name; }
+  speak() { return `${this.name} дыбыс шығарады`; }
+}
+const cat = new Animal('Мысық');
+console.log(cat.speak());
+Сұрақ №2: PHP-дің негізгі деректер типтері. Heredoc синтаксисі.
+int, float, string, boolean, array, null, object.
+Heredoc — ішінде айнымалы ауыстырылатын ұзын жол:
+$name = 'Айдана';
+$text = <<<EOT
+Сәлем, $name! Жаңа сабақ.
+EOT;
+echo $text;
+Тапсырма: PHP: профиль беті — никнейм, тапсырма саны, Heredoc.
+<?php
+$nickname = 'CoolCoder';
+$tasks = 42;
+echo <<<HTML
+<div style='border:2px solid #2196F3;padding:20px;border-radius:10px'>
+  <h2>Профиль</h2>
+  <p>Никнейм: $nickname</p>
+  <p>Тапсырмалар: $tasks</p>
+</div>
+HTML;
+?>
+ 
+№3 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: HTML-де кесте теглері. colspan және rowspan атрибуттары.
+<table> — контейнер, <tr> — жол, <th> — тақырып ұяшығы, <td> — деректер ұяшығы. <thead>, <tbody>, <tfoot> — бөліктер.
+colspan='2'  /* 2 бағанды біріктіру */
+rowspan='3'  /* 3 жолды біріктіру */
+Сұрақ №2: PHP-де тұрақтылар және define() функциясы.
+define('MAX_SIZE', 100);
+define('SITE_NAME', 'KazWeb');
+echo MAX_SIZE;
+
+const DB_HOST = 'localhost';
+define() артықшылығы: орындалу кезінде (runtime) жариялауға болады, шартты блоктарда да қолданылады.
+Тапсырма: Бір аптаға сабақ кестесі — HTML + CSS.
+<style>
+table{border-collapse:collapse;width:600px;font-family:Arial}
+th{background:#1565C0;color:#fff;padding:12px;border:1px solid #ccc}
+td{padding:10px;border:1px solid #ccc;text-align:center}
+tr:nth-child(even){background:#e3f2fd}
+tr:hover{background:#bbdefb}
+</style>
+<table>
+<tr><th>Күн</th><th>Пән</th><th>Уақыт</th></tr>
+<tr><td>Дүйсенбі</td><td>HTML/CSS</td><td>09:00</td></tr>
+<tr><td>Сейсенбі</td><td>JavaScript</td><td>10:45</td></tr>
+<tr><td>Сәрсенбі</td><td>PHP</td><td>09:00</td></tr>
+<tr><td>Бейсенбі</td><td>Django</td><td>13:00</td></tr>
+</table>
+ 
+№4 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: HTML-де суреттер және атрибуттар.
+<img> — жабылмайтын (self-closing) тег.
+<img src="photo.jpg" alt="Сурет" width="400" height="300"
+     title="Сипаттама" loading="lazy">
+src — жол, alt — балама мәтін (SEO), width/height — өлшем, loading='lazy' — кешіктіріп жүктеу.
+<img src="img.jpg" alt="..." style="max-width:100%;height:auto;">
+Сұрақ №2: PHP-де кластар мен объектілер, клондау.
+class Car {
+  public string $brand;
+  public function __construct(string $b) { $this->brand = $b; }
+  public function getInfo(): string { return $this->brand; }
+}
+$car1 = new Car('Toyota');
+$car2 = clone $car1;
+$car2->brand = 'BMW';
+Тапсырма: PHP: ең жоғары бағаны қайтаратын функция.
+<?php
+function getMaxGrade(float $g1, float $g2, float $g3): float {
+  if ($g1 >= $g2 && $g1 >= $g3) return $g1;
+  else if ($g2 >= $g1 && $g2 >= $g3) return $g2;
+  else return $g3;
+}
+echo getMaxGrade(85, 92, 78);
+?>
+ 
+№5 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: HTML-де мәтінді форматтау теглері.
+<strong> — маңызды (қалың), <em> — курсив, <mark> — белгілеу, <del> — өшірілген, <ins> — қосылған, <code> — код, <pre> — алдын ала форматталған.
+<h1>–<h6> — тақырыптар. <p> — абзац. <blockquote> — дәйексөз.
+Сұрақ №2: PHP-де арифметикалық, логикалық және меншіктеу операторлары.
+Арифметикалық:
+$a+$b  $a-$b  $a*$b  $a/$b  $a%$b  $a**$b
+Логикалық:
+&&  ||  !
+Меншіктеу:
+$x=5;  $x+=3;  $x-=2;  $x*=4;  $x.='text';
+Тапсырма: 'Біздің команда' — Flexbox карточкалары.
+<style>
+.team{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px;background:#f5f5f5}
+.card{background:#fff;border-radius:12px;padding:24px;width:180px;text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.avatar{width:70px;height:70px;border-radius:50%;background:#2196F3;
+        margin:0 auto 12px;line-height:70px;color:#fff;font-size:1.8rem}
+</style>
+<div class='team'>
+  <div class='card'><div class='avatar'>А</div><h3>Айдана</h3><p>Frontend</p></div>
+  <div class='card'><div class='avatar'>Б</div><h3>Бекзат</h3><p>Backend</p></div>
+  <div class='card'><div class='avatar'>Д</div><h3>Дана</h3><p>Designer</p></div>
+</div>
+ 
+№6 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: CSS анықтамасы және мақсаты.
+CSS (Cascading Style Sheets) — HTML элементтерінің сыртқы келбетін анықтайтын тіл.
+Қолдану: түстер, қаріптер, орналасу (Flexbox, Grid), анимациялар, адаптивті дизайн (media queries).
+Қосу тәсілдері:
+<p style="color:red">inline</p>
+<style>p{color:blue}</style>
+<link rel="stylesheet" href="style.css">
+Каскадтау приоритеті: !important > inline > #id > .class > тег.
+Сұрақ №2: PHP-де if...else if...else және switch-case айырмашылығы.
+if ($x>90) echo 'Өте жақсы';
+else if ($x>70) echo 'Жақсы';
+else echo 'Қанағаттанарлық';
+
+switch ($day) {
+  case 'Жұма': echo 'Ура!'; break;
+  default: echo 'Басқа күн';
+}
+if — кез-келген шарт; switch — нақты мәндер, break болмаса келесіге өтеді.
+Тапсырма: PHP: серверлер массиві + foreach.
+<?php
+$servers = ['alpha'=>23,'beta'=>67,'gamma'=>91];
+echo '<table border=1 cellpadding=8>';
+echo '<tr><th>Сервер</th><th>Жүктеме</th></tr>';
+foreach ($servers as $name => $load) {
+  echo "<tr><td>$name</td><td>{$load}%</td></tr>";
+}
+echo '</table>';
+?>
+ 
+№7 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: CSS контекстінде элемент, тег және атрибут айырмашылықтары.
+Тег — синтаксистік конструкция: <p>, <div>. Элемент — ашылатын тег+мазмұн+жабылатын тег. Атрибут — тегтің ішіндегі қосымша ақпарат: class, id, src, href.
+p { }          /* тег */
+.intro { }     /* класс */
+#main { }      /* id */
+[href] { }     /* атрибут */
+Сұрақ №2: PHP-де while, do while, for циклдері.
+for ($i=0; $i<5; $i++) echo $i;
+
+$i=0;
+while ($i<3) { echo $i; $i++; }
+
+do { echo $n; $n++; } while ($n<5);
+for — санауышпен; while — шарт алдын-ала; do-while — кемінде 1 рет орындалады.
+Тапсырма: Адаптивті жаңалықтар блогы (Media Queries).
+<style>
+.news{display:flex;gap:20px;padding:20px}
+.card{flex:1;background:#fff;border-radius:8px;padding:20px;
+      box-shadow:0 2px 8px rgba(0,0,0,.1)}
+@media(max-width:600px){
+  .news{flex-direction:column}
+}
+</style>
+<div class='news'>
+  <div class='card'><h3>Жаңалық 1</h3><p>Мәтін...</p></div>
+  <div class='card'><h3>Жаңалық 2</h3><p>Мәтін...</p></div>
+</div>
+ 
+№8 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: CSS каскадтау ережелері.
+Specificity (нақтылық) — қайшы стильдерде жоғары приоритеттегі жеңеді.
+Приоритет: !important > inline style > #id > .class > тег > браузер стилі.
+p       → 0,0,0,1
+.class  → 0,0,1,0
+#id     → 0,1,0,0
+style=''→ 1,0,0,0
+Тең болса — CSS файлда кейінгі ереже жеңеді.
+Сұрақ №2: PHP-де индекстік және ассоциативті массивтер.
+Индекстік:
+$a = ['Алма','Банан','Апельсин'];
+echo $a[0];
+Ассоциативті:
+$p = ['name'=>'Айдана','age'=>20];
+echo $p['name'];
+Тапсырма: PHP: Product класы — name, price, getInfo().
+<?php
+class Product {
+  private string $name;
+  private float $price;
+  public function __construct(string $n, float $p) {
+    $this->name=$n; $this->price=$p;
+  }
+  public function getInfo(): string {
+    return "{$this->name}: {$this->price} тг";
+  }
+}
+$p = new Product('Ноутбук', 350000);
+echo $p->getInfo();
+?>
+ 
+№9 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JavaScript-тің веб-бетте мақсаты мен қолданылуы.
+DOM манипуляциясы, оқиғаларды өңдеу, форма тексеру, Fetch/AJAX сұраныстары, localStorage, анимациялар.
+document.getElementById('t').textContent = 'Жаңа';
+document.querySelector('btn').addEventListener('click',()=>alert('!'));
+fetch('/api').then(r=>r.json()).then(console.log);
+Сұрақ №2: PHP-де массивтерді біріктіру және салыстыру.
+$a=[1,2]; $b=[3,4];
+array_merge($a,$b);  // [1,2,3,4]
+$a + $b;             // [1,2] — $a кілттері жеңеді
+
+$a==[1,2]  // мәндер
+$a===[1,2] // мән+тип+рет
+array_diff($a,$b);       // $a-да бар, $b-да жоқ
+array_intersect($a,$b);  // екеуінде де бар
+Тапсырма: PHP: баға бойынша бағалау функциясы.
+<?php
+function evaluate(float $g): string {
+  if ($g>=90) return 'Өте жақсы';
+  else if ($g>=70) return 'Жақсы';
+  else return 'Дайындықты күшейту қажет';
+}
+foreach ([95,75,55] as $g)
+  echo "$g — ".evaluate($g).PHP_EOL;
+?>
+ 
+№10 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: TypeScript vs JavaScript: айырмашылықтары мен артықшылықтары.
+TypeScript — JS-тің superset-і, статикалық типтеу қосады. Браузерге транспиляция керек.
+function greet(name: string): string {
+  return `Сәлем, ${name}`;
+}
+greet(123); // TS қатесі: 'number' != 'string'
+Артықшылықтары: қателерді орындауға дейін ұстайды, IDE автодолдыруы жақсы, үлкен жобаларда кодты оқу жеңілдейді.
+Сұрақ №2: PHP-де foreach() циклінің жұмыс қағидасы.
+foreach ($arr as $val) { echo $val; }
+
+foreach ($arr as $key => $val) {
+  echo "$key: $val";
+}
+Тапсырма: JS: бонус функциясы — 3 тәсілмен.
+function calcBonus(n) { return n*2; }
+
+const calcBonusExpr = function(n) { return n*2; };
+
+const calcBonusArrow = n => n*2;
+
+console.log(calcBonus(1000));      // 2000
+console.log(calcBonusExpr(500));   // 1000
+console.log(calcBonusArrow(750));  // 1500
+ 
+№11 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JavaScript-тің негізгі деректер типтері және типтерді түрлендіру.
+string, number, boolean, undefined, null, symbol, bigint — примитивтер. object (массив, функция да объект).
+typeof 'hi'       // 'string'
+typeof 42         // 'number'
+typeof null       // 'object' (тарихи қате!)
+Түрлендіру:
+Number('42')   // 42
+String(100)    // '100'
+Boolean(0)     // false
+parseInt('3.7')// 3
+Сұрақ №2: HTTP-сұраныс: әдіс, тақырыптар, дене, жауап статусы.
+HTTP — клиент-сервер протоколы. Сұраныс: Әдіс (GET/POST…) + URL + Headers + Body. Жауап: Status Code + Headers + Body.
+fetch('/api/users', {
+  method: 'POST',
+  headers: {'Content-Type':'application/json'},
+  body: JSON.stringify({name:'Айдана'})
+}).then(r=>r.json()).then(console.log);
+Тапсырма: JS: for циклімен 25°C жоғары температуралар.
+const temps = [22,30,18,27,35,24,28,19,31,16];
+for (let i=0; i<temps.length; i++) {
+  if (temps[i]>25)
+    console.log(`Күн ${i+1}: ${temps[i]}°C`);
+}
+ 
+№12 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JS-тегі арифметикалық, салыстыру және логикалық операторлар.
+Арифметикалық:
++ - * / % **  ++x  x--
+Салыстыру:
+==  ===  !=  !==  >  <  >=  <=
+5=='5' // true   5==='5' // false
+Логикалық:
+&&  ||  !  ??
+Сұрақ №2: Django-да жаңа жобаны құру және баптау.
+python -m venv venv && source venv/bin/activate
+pip install django
+django-admin startproject myproject
+cd myproject && python manage.py runserver
+settings.py:
+DEBUG=True
+ALLOWED_HOSTS=['*']
+LANGUAGE_CODE='kk'
+TIME_ZONE='Asia/Almaty'
+Тапсырма: JS: 3 секундтан кейін 'Уақыт аяқталды!'
+<button onclick='startTimer()'>Іске қосу</button>
+<div id='msg'></div>
+<script>
+function startTimer(){
+  document.getElementById('msg').textContent='Күтіңіз...';
+  setTimeout(()=>{
+    document.getElementById('msg').textContent='Уақыт аяқталды!';
+  },3000);
+}
+</script>
+ 
+№13 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: if/else if/else және тернарлық оператор.
+if (age<13) console.log('Бала');
+else if (age<18) console.log('Жасөспірім');
+else console.log('Ересек');
+
+const r = age>=18 ? 'Кәмелеттік' : 'Кәмелетке толмаған';
+Сұрақ №2: Django settings.py — ДБ баптаулары.
+SQLite (әдепкі):
+DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':BASE_DIR/'db.sqlite3'}}
+PostgreSQL:
+DATABASES={'default':{
+  'ENGINE':'django.db.backends.postgresql',
+  'NAME':'mydb','USER':'postgres','PASSWORD':'secret',
+  'HOST':'localhost','PORT':'5432'}}
+Тапсырма: JS: car объектісі — brand, year, info().
+const car = {
+  brand: 'Toyota', year: 2021,
+  info() {
+    return `${this.brand} автокөлігі ${this.year} жылы шығарылған`;
+  }
+};
+console.log(car.info());
+ 
+№14 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: while, for, forEach; break және continue.
+for (let i=0;i<5;i++) console.log(i);
+while (i<5) { console.log(i); i++; }
+[1,2,3].forEach((v,i)=>console.log(i,v));
+
+for (let i=0;i<10;i++) { if(i===5) break; }
+for (let i=0;i<5;i++) { if(i===2) continue; console.log(i); }
+Сұрақ №2: Django-да қосымшаларды тіркеу.
+python manage.py startapp news
+settings.py:
+INSTALLED_APPS = [
+  ...
+  'news',
+]
+Тіркеу болмаса: makemigrations жұмыс істемейді, шаблондар мен static файлдар табылмайды.
+Тапсырма: Django: news қосымшасы + settings.py.
+python manage.py startapp news
+
+# settings.py
+INSTALLED_APPS = [..., 'news']
+
+# news/models.py
+from django.db import models
+class NewsItem(models.Model):
+  title = models.CharField(max_length=200)
+  content = models.TextField()
+  created_at = models.DateTimeField(auto_now_add=True)
+
+python manage.py makemigrations news
+python manage.py migrate
+ 
+№15 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JavaScript-те массив және негізгі 3 әдіс.
+Массив — реттелген мәндер жинағы. Индекс 0-ден басталады.
+const a = [10,20,30,40];
+a.push(50);           // [10,20,30,40,50]
+a.pop();              // 50 алынады
+a.map(x=>x*2);        // [20,40,60,80]
+a.filter(x=>x>15);   // [20,30,40]
+a.find(x=>x>15);     // 20
+a.reduce((s,x)=>s+x,0); // 100
+Сұрақ №2: Django жөндеу серверінің мақсаты.
+python manage.py runserver
+python manage.py runserver 8080
+Автоматты перезагрузка, браузерде қата хабарлары. Өндіріс үшін ҚОЛДАНЫЛМАЙДЫ — Gunicorn+Nginx қолданыңыз.
+Тапсырма: JS: батырма — div-ге мәтін шығару.
+<button onclick='show()'>Хабарламаны көрсету</button>
+<div id='out' style='display:none;margin-top:15px;padding:15px;background:#e8f5e9'></div>
+<script>
+function show(){
+  const d=document.getElementById('out');
+  d.textContent='Хабарлама жіберілді!';
+  d.style.display='block';
+}
+</script>
+ 
+№16 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JS функция: жариялау, параметрлер, қайтарылатын мән.
+function greet(name) { return 'Сәлем, '+name; }
+
+const greet = function(name) { return 'Сәлем, '+name; };
+
+const greet = name => `Сәлем, ${name}`;
+
+function power(base, exp=2) { return base**exp; }
+function sum(...nums) { return nums.reduce((a,b)=>a+b,0); }
+Сұрақ №2: Django-дағы Модель және QuerySet API.
+class Post(models.Model):
+  title = models.CharField(max_length=200)
+  content = models.TextField()
+  created_at = models.DateTimeField(auto_now_add=True)
+
+Post.objects.all()
+Post.objects.filter(title='...')
+Post.objects.get(id=1)
+Post.objects.create(title='...')
+Тапсырма: Django: Profile моделі.
+from django.db import models
+
+class Profile(models.Model):
+  username = models.CharField(max_length=150, unique=True)
+  email = models.EmailField(unique=True)
+  created_at = models.DateTimeField(auto_now_add=True)
+
+  def __str__(self): return self.username
+
+  class Meta:
+    ordering = ['-created_at']
+ 
+№17 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JS объект — кірістірілген объектілер мен әдістер.
+const user = {
+  name: 'Айдана',
+  address: { city: 'Астана' },
+  greet() { return `Сәлем, ${this.name}`; }
+};
+console.log(user.address.city);
+console.log(user.greet());
+Object.keys(user);
+const {name,address} = user;
+Сұрақ №2: Django моделінде өрістерді жариялау — параметрлер.
+CharField, TextField, IntegerField, FloatField, BooleanField, DateTimeField, EmailField, ImageField.
+Жалпы параметрлер:
+null=True, blank=True, default='мән',
+unique=True, verbose_name='аты',
+choices=[...], db_index=True
+Тапсырма: JS: .menu-item hover — mouseover/mouseout.
+<span class='menu-item'>Басты</span>
+<span class='menu-item'>Туралы</span>
+<script>
+document.querySelectorAll('.menu-item').forEach(el=>{
+  el.addEventListener('mouseover',()=>{
+    el.style.color='#e94560'; el.style.fontSize='18px';
+  });
+  el.addEventListener('mouseout',()=>{
+    el.style.color='#333'; el.style.fontSize='16px';
+  });
+});
+</script>
+ 
+№18 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: var, let, const айырмашылықтары.
+var  — функциялық/глобалды ауқым, хойстинг (undefined), қайта жариялауға болады
+let  — блоктық ауқым, TDZ, қайта жариялауға болмайды
+const— блоктық ауқым, жариялан кезде мән беру керек, примитивті өзгертуге болмайды
+
+const arr=[1,2]; arr.push(4); // болады
+arr=[5];                      // TypeError
+Сұрақ №2: Django-да choices параметрі.
+class Order(models.Model):
+  STATUS=[('pending','Күтуде'),('done','Дайын')]
+  status=models.CharField(max_length=10,choices=STATUS,default='pending')
+
+order.get_status_display() # 'Күтуде'
+Тапсырма: Django: Article + ForeignKey.
+from django.db import models
+from django.contrib.auth.models import User
+
+class Article(models.Model):
+  title = models.CharField(max_length=300)
+  text = models.TextField()
+  author = models.ForeignKey(User, on_delete=models.CASCADE,
+                             related_name='articles')
+  created_at = models.DateTimeField(auto_now_add=True)
+
+  def __str__(self): return f'{self.title} — {self.author}'
+ 
+№19 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JavaScript-тегі тұйықталу (closure).
+Closure — функция өзін жасаған ауқымның айнымалыларын есте сақтайды.
+function makeCounter() {
+  let count = 0;
+  return () => ++count;
+}
+const c1 = makeCounter();
+c1(); // 1
+c1(); // 2
+const c2 = makeCounter(); c2(); // 1
+Қолданылуы: жеке айнымалылар, мемоизация, таймерлер.
+Сұрақ №2: Django: OneToOneField және ForeignKey.
+class Profile(models.Model):
+  user = models.OneToOneField(User, on_delete=models.CASCADE)
+  bio = models.TextField(blank=True)
+
+class Comment(models.Model):
+  post = models.ForeignKey(Post, on_delete=models.CASCADE,
+                           related_name='comments')
+  text = models.TextField()
+
+post.comments.all()
+Тапсырма: JS: localStorage — атты сақтау+қалпына келтіру.
+<input id='name' placeholder='Атыңыз'> <button onclick='save()'>Сақтау</button>
+<p id='out'></p>
+<script>
+window.onload=()=>{
+  const n=localStorage.getItem('name');
+  if(n){document.getElementById('name').value=n;
+        document.getElementById('out').textContent=`Қош келдіңіз, ${n}!`;}
+};
+function save(){
+  const n=document.getElementById('name').value.trim();
+  if(n){localStorage.setItem('name',n);
+        document.getElementById('out').textContent=`${n} сақталды!`;}
+}
+</script>
+ 
+№20 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: DOM мақсаты және негізгі әрекеттер.
+DOM — HTML-беттің ағаш тәрізді объект моделі. JS-ке элементтерді оқуға, өзгертуге, жасауға мүмкіндік береді.
+document.getElementById('id')
+document.querySelector('.cls')
+el.textContent='Мәтін'; el.innerHTML='<b>Қалың</b>';
+el.style.color='red';
+el.classList.add('active'); el.classList.toggle('dark');
+const d=document.createElement('div');
+document.body.appendChild(d);
+Сұрақ №2: Django: ManyToManyField.
+class Post(models.Model):
+  tags = models.ManyToManyField('Tag', blank=True)
+
+post.tags.all()
+post.tags.add(tag)
+post.tags.remove(tag)
+post.tags.clear()
+Тапсырма: JS: баланс толықтыру/шегеру.
+<input id='bal' value='10000'> Баланс
+<input id='amt' placeholder='Сома'>
+<select id='op'><option value='add'>Толықтыру</option>
+<option value='sub'>Шегеру</option></select>
+<button onclick='process()'>Орындау</button>
+<p id='res'></p>
+<script>
+function process(){
+  let bal=+document.getElementById('bal').value;
+  const amt=+document.getElementById('amt').value;
+  const op=document.getElementById('op').value;
+  if(!amt||amt<=0){alert('Дұрыс сома!');return;}
+  if(op==='add') bal+=amt;
+  else{if(bal<amt){alert('Баланс жетіспейді!');return;} bal-=amt;}
+  document.getElementById('bal').value=bal;
+  document.getElementById('res').textContent=`Жаңа баланс: ${bal} тг`;
+}
+</script>
+ 
+№21 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: AJAX және Fetch API.
+AJAX — беттің бүкіл контентін жаңартпай серверден деректер алу.
+fetch('https://api.example.com/data')
+  .then(r=>r.json())
+  .then(data=>console.log(data))
+  .catch(err=>console.error(err));
+async/await:
+async function load() {
+  const r = await fetch('/api');
+  const d = await r.json();
+  console.log(d);
+}
+Сұрақ №2: Django маршрутизация.
+# myproject/urls.py
+urlpatterns=[path('blog/',include('blog.urls'))]
+
+# blog/urls.py
+urlpatterns=[
+  path('',views.post_list,name='post_list'),
+  path('<int:pk>/',views.post_detail,name='post_detail'),
+]
+Тапсырма: Fetch: JSONPlaceholder — алғашқы 3 пост тақырыбы.
+async function getPosts(){
+  const r = await fetch('https://jsonplaceholder.typicode.com/posts');
+  const posts = await r.json();
+  for(let i=0;i<3;i++)
+    console.log(`${i+1}. ${posts[i].title}`);
+}
+getPosts();
+ 
+№22 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: Callbacks, Promises, async/await.
+Callback:
+setTimeout(()=>console.log('1 сек'),1000);
+Promise:
+const p=new Promise((res,rej)=>setTimeout(()=>res('OK'),1000));
+p.then(d=>console.log(d)).catch(err=>console.error(err));
+async/await:
+async function load(){
+  const user=await fetchUser(id);
+  const posts=await fetchPosts(user.id);
+}
+Сұрақ №2: Django миграциялар.
+python manage.py makemigrations
+python manage.py migrate
+python manage.py showmigrations
+python manage.py migrate blog 0001_initial
+Миграция — модель өзгерістерін ДБ-ға қолданатын механизм. Файлдар migrations/ папкасында сақталады.
+Тапсырма: Django: /dashboard/ → dashboard_view.
+# views.py
+def dashboard_view(request):
+  return render(request,'dashboard.html',{'title':'Басқару тақтасы'})
+
+# urls.py
+urlpatterns=[path('dashboard/',views.dashboard_view,name='dashboard')]
+
+# dashboard.html
+{% block content %}<h1>{{ title }}</h1>{% endblock %}
+ 
+№23 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: Node.js және npm.
+Node.js — V8 движогі негізіндегі серверлік JS орта. npm — 2M+ пакеттер тізімдемесі.
+npm init -y
+npm install express
+npm install -g nodemon
+
+const http=require('http');
+http.createServer((req,res)=>{
+  res.end('Сәлем!');
+}).listen(3000);
+Сұрақ №2: Django функция-контроллерлер.
+from django.shortcuts import render, get_object_or_404
+
+def post_list(request):
+  posts=Post.objects.all().order_by('-created_at')
+  return render(request,'list.html',{'posts':posts})
+
+def post_detail(request,pk):
+  post=get_object_or_404(Post,pk=pk)
+  return render(request,'detail.html',{'post':post})
+Тапсырма: JS: forEach — 5 фильмді HTML тізімге.
+<ul id='list'></ul>
+<script>
+const movies=['Интерстеллар','Матрица','Форрест Гамп','Иллюзия','Бастапқы'];
+const ul=document.getElementById('list');
+movies.forEach((m,i)=>{
+  const li=document.createElement('li');
+  li.textContent=`${i+1}. ${m}`;
+  ul.appendChild(li);
+});
+</script>
+ 
+№24 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JSON форматы — JS-пен түрлендіру.
+JSON (JavaScript Object Notation) — деректерді мәтін форматында сақтауға арналған жеңіл формат.
+{"name":"Айдана","age":20,"skills":["HTML","JS"]}
+
+const obj=JSON.parse(jsonStr);
+const str=JSON.stringify(obj);
+const pretty=JSON.stringify(obj,null,2);
+Function, undefined, Symbol — JSON-ға кірмейді.
+Сұрақ №2: Django View — GET/POST диспетчерлеу.
+def form_view(request):
+  if request.method=='POST':
+    name=request.POST.get('name')
+    return HttpResponseRedirect('/ok/')
+  return render(request,'form.html')
+request атрибуттары:
+request.method  request.POST  request.GET
+request.user    request.FILES request.headers
+Тапсырма: Django: welcome view — HttpResponse.
+from django.http import HttpResponse
+
+def welcome(request):
+  return HttpResponse('''
+  <h1 style='color:#1565C0'>Жүйеге қош келдіңіз!</h1>
+  <p>Django сәтті іске қосылды.</p>
+  ''')
+
+# urls.py
+urlpatterns=[path('welcome/',views.welcome,name='welcome')]
+ 
+№25 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: WebSockets деген не.
+WebSocket — клиент-сервер арасында тұрақты, екі жақты байланыс. HTTP-тен айырмашылығы: байланыс ашық қалады, сервер де деректер жібере алады.
+Қолданылуы: чат, нақты уақытта деректер (биржа), ойын серверлері, коллаборативті редакторлар.
+const ws=new WebSocket('wss://echo.websocket.org');
+ws.onopen=()=>ws.send('Сәлем!');
+ws.onmessage=e=>console.log(e.data);
+ws.onclose=()=>console.log('Жабылды');
+Сұрақ №2: Django ContextMixin және TemplateResponseMixin.
+class MyView(ContextMixin, View):
+  def get_context_data(self,**kw):
+    ctx=super().get_context_data(**kw)
+    ctx['posts']=Post.objects.all()
+    return ctx
+
+class MyView(TemplateResponseMixin, View):
+  template_name='list.html'
+  def get(self,req):
+    return self.render_to_response(self.get_context_data())
+Тапсырма: JS: Book класы — title, author, showInfo().
+class Book {
+  constructor(title,author){this.title=title;this.author=author;}
+  showInfo(){return `"${this.title}" — ${this.author}`;}
+}
+
+const books=[
+  new Book('Абай жолы','Мұхтар Әуезов'),
+  new Book('1984','Джордж Оруэлл'),
+  new Book('Бөтен жер','Дулат Исабеков'),
+];
+books.forEach(b=>console.log(b.showInfo()));
+ 
+№26 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: Single Page Application (SPA) тұжырымдамасы және роутинг.
+SPA — бір HTML-бетте жүктелетін, навигацияда тек мазмұн ауысатын архитектура. Дәстүрлі сайтта бет толық жаңартылады.
+Артықшылықтары: жылдам навигация, жақсы UX, Frontend/Backend бөлінеді.
+import {BrowserRouter,Route,Routes} from 'react-router-dom';
+<BrowserRouter>
+  <Routes>
+    <Route path='/' element={<Home/>}/>
+    <Route path='/about' element={<About/>}/>
+  </Routes>
+</BrowserRouter>
+Сұрақ №2: 10 негізгі HTTP күй кодтары.
+200 OK, 201 Created, 204 No Content
+301 Moved Permanently, 302 Found, 304 Not Modified
+400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found
+500 Internal Server Error
+Тапсырма: Django: ListView — класс-представление.
+from django.views.generic import ListView
+
+class HomeView(ListView):
+  model=Post
+  template_name='home.html'
+  context_object_name='posts'
+  paginate_by=10
+  def get_queryset(self):
+    return Post.objects.order_by('-created_at')
+
+urlpatterns=[path('',HomeView.as_view(),name='home')]
+ 
+№27 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JS қауіпсіздік қатерлер және қорғану.
+XSS (Cross-Site Scripting):
+element.innerHTML=userInput; // ЖАМАн
+element.textContent=userInput; // ДҰРЫС
+CSRF: CSRF-токендерді қолдану.
+localStorage: сессия токендерін САҚТАМА — HttpOnly Cookies қолдан.
+Санитизация:
+const safe=input.replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;'}[c]||c));
+Сұрақ №2: Django: декораторлармен авторизация.
+from django.contrib.auth.decorators import login_required, permission_required
+
+@login_required
+def dashboard(request): ...
+
+@permission_required('blog.add_post',raise_exception=True)
+def create_post(request): ...
+
+@user_passes_test(lambda u: u.is_staff)
+def admin_panel(request): ...
+Тапсырма: HTML: 3×4 Турнир кестесі.
+<style>
+table{border-collapse:collapse;font-family:Arial}
+th,td{border:2px solid #1565C0;padding:12px;text-align:center}
+th{background:#1565C0;color:#fff}
+tr:nth-child(even) td{background:#e3f2fd}
+</style>
+<table>
+<tr><th>Команда</th><th>Ойын</th><th>Жеңіс</th><th>Ұпай</th></tr>
+<tr><td>Астана-1</td><td>5</td><td>4</td><td>12</td></tr>
+<tr><td>Алматы</td><td>5</td><td>3</td><td>9</td></tr>
+<tr><td>Шымкент</td><td>5</td><td>1</td><td>3</td></tr>
+</table>
+ 
+№28 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: Responsive Web Design — Flexbox мен Grid.
+RWD — барлық экран өлшемдерінде жақсы көрінетін дизайн.
+Flexbox (1D):
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+Grid (2D):
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+Media Query:
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
+Сұрақ №2: Django модель валидациясы.
+from django.core.validators import MinValueValidator
+from django.core.exceptions import ValidationError
+
+price=models.DecimalField(validators=[MinValueValidator(0.01)])
+
+def validate_even(v):
+  if v%2!=0: raise ValidationError(f'{v} жұп болуы тиіс!')
+
+def clean(self):
+  if self.end<self.start: raise ValidationError('Күн қате!')
+Тапсырма: JS: setInterval — қаралымдар санауышы.
+<div id='views' style='font-size:3rem;font-weight:bold'>0</div>
+<button onclick='stop()'>Тоқтату</button>
+<script>
+let v=0;
+const id=setInterval(()=>{
+  document.getElementById('views').textContent=++v;
+},2000);
+function stop(){clearInterval(id);}
+</script>
+ 
+№29 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: Webpack мақсаты мен жұмыс қағидасы.
+Webpack — модульдік жинаушы (module bundler). JS, CSS, суреттерді оптимизацияланған файлдарға жинайды.
+Мүмкіндіктері: минификация, tree shaking (қолданылмаған код), HMR, babel-loader (ES6→ES5).
+// webpack.config.js
+module.exports={
+  entry:'./src/index.js',
+  output:{path:__dirname+'/dist',filename:'bundle.js'},
+  module:{rules:[
+    {test:/\.css$/,use:['style-loader','css-loader']},
+    {test:/\.js$/,use:'babel-loader'}
+  ]}
+}
+Сұрақ №2: 6 негізгі HTTP-әдіс.
+GET — оқу (тело жоқ, идемпотентті).
+POST — жасау (тело бар).
+PUT — толық ауыстыру (идемпотентті).
+PATCH — ішінара жаңарту.
+DELETE — жою (идемпотентті).
+OPTIONS — CORS preflight, мүмкін әдістерді сұрау.
+Тапсырма: HTML: colspan/rowspan — ұшақ отырғызу кестесі.
+<style>
+table{border-collapse:collapse} th,td{border:2px solid #333;padding:10px;text-align:center}
+.biz{background:#fff9c4} .eco{background:#e8f5e9} .hdr{background:#1565C0;color:#fff}
+</style>
+<table>
+<tr><th rowspan='2'>Қатар</th>
+    <th colspan='2' class='hdr'>Бизнес</th>
+    <th colspan='4' class='hdr'>Эконом</th></tr>
+<tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><td>1</td><td class='biz'>Иванов</td><td class='biz'>Бос</td>
+    <td class='eco'>Сейтов</td><td class='eco'>Бос</td>
+    <td class='eco'>Нұрова</td><td class='eco'>Бос</td></tr>
+<tr><td>2</td><td class='biz'>Петрова</td><td class='biz'>Ахметов</td>
+    <td class='eco'>Бос</td><td class='eco'>Жаксыбеков</td>
+    <td class='eco'>Бос</td><td class='eco'>Бос</td></tr>
+</table>
+ 
+№30 ЕМТИХАН БИЛЕТІ
+Сұрақ №1: JS ООП — кластар мен объектілер тұжырымдамасы.
+4 қағида: Инкапсуляция (#private), Мұра (extends), Полиморфизм (override), Абстракция.
+class Animal {
+  #name;
+  constructor(n){this.#name=n;}
+  speak(){return `${this.#name} дыбыс шығарады`;}
+}
+class Dog extends Animal {
+  speak(){return super.speak()+': Ав-ав!';}
+}
+const d=new Dog('Рекс');
+console.log(d.speak());
+Сұрақ №2: Django: aggregate, annotate, Case/When.
+from django.db.models import Count,Sum,Avg,Max,Min,Case,When,Value
+
+Post.objects.aggregate(total=Count('id'),avg=Avg('views'))
+
+Category.objects.annotate(n=Count('posts')).filter(n__gt=5)
+
+Post.objects.annotate(priority=Case(
+  When(views__gt=1000,then=Value(1)),
+  When(views__gt=100,then=Value(2)),
+  default=Value(3)))
+Тапсырма: JS: Fetch — ауа райы API, температура шығару.
+<button onclick='getWeather()'>Ауа райын тексеру</button>
+<div id='res'></div>
+<script>
+async function getWeather(){
+  const apiKey='YOUR_KEY';
+  const url=`https://api.openweathermap.org/data/2.5/weather
+             ?q=Astana,KZ&appid=${apiKey}&units=metric&lang=kk`;
+  try{
+    const r=await fetch(url);
+    const d=await r.json();
+    document.getElementById('res').innerHTML=
+      `<b>${Math.round(d.main.temp)}°C</b> — ${d.weather[0].description}`;
+  }catch(e){alert('Қате: '+e.message);}
+}
+</script>
